@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Advanced Positioning Task</title>
+ <style>
+body {
+    margin: 20px; /* отступы 20px со всех сторон тела документа */
+    height: 1200px; /* высота тела документа, нужно для создания прокрутки */
+}
+
+/* стили для всех блоков */
+.box-static,
+.box-relative-1,
+.box-relative-2,
+.container .box-absolute-1,
+.container .box-absolute-2,
+.container .box-absolute-3,
+.box-zindex-1,
+.box-zindex-2,
+.box-fixed-1,
+.box-fixed-2 {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #666;
+    display: flex; /* дальше делает текст по центру везде */
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9em;
+    box-sizing: border-box; /* фиксируем размер для блоков */
+    margin-bottom: 10px; /* отступ между блоками */
+}
+
+/* Static positioned boxes */
+.box-static {
+    background-color: lightblue;
+    position: static; /* по умолчанию друг за другом */
+}
+
+/* Relative positioned boxes */
+.box-relative-1 {
+    background-color: lightgreen;
+    position: relative; /*  смещение элементов   */
+    top: 20px;  /*  Перемещает на 20px вниз от своего обычного положения  */
+    left: 20px; /*  Перемещает на 20px вправо от своего обычного положения  */
+}
+
+.box-relative-2 {
+    background-color: lightpink;
+    position: relative;
+    top: -20px; /* Перемещает на 20px вверх */
+    left: 40px; /* Перемещает на 40px вправо */
+}
+
+/* Container for absolute positioned boxes */
+.container {
+    position: relative; /* Важно, чтобы его абсолютные дочерние элементы позиционировались относительно него */
+    width: 300px;
+    height: 300px;
+    background-color: lightgray;
+    margin-top: 50px; /* отступ от элементов сверху */
+    margin-left: 50px; /* сдвигаем контейнер вправо */
+    border: 1px solid #333;
+    box-sizing: border-box;
+    margin-bottom: 150px; /* добавляем отступ, чтобы обеспечить место для блока снизу-слева при прокрутке*/
+}
+
+/* Absolute positioned boxes inside the container */
+.container .box-absolute-1 {
+    background-color: orange;
+    position: absolute;
+    top: 30px;
+    left: 30px;
+}
+
+.container .box-absolute-2 {
+    background-color: skyblue;
+    position: absolute;
+    top: 60px;
+    left: 60px;
+}
+
+.container .box-absolute-3 {
+    background-color: purple;
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+}
+
+/* Перекрывающиеся блоки с z-index (позиционированы абсолютно относительно тела для конкретного размещения)  */
+.box-zindex-1 {
+    background-color: lightcoral; 
+    position: absolute; /* Размещен относительно начального содержащего блока (body) */
+    top: 50px;
+    left: 200px;
+    z-index: 5; /* Более высокий z-index означает, что он находится сверху */
+}
+
+.box-zindex-2 {
+    background-color: lightseagreen; 
+    position: absolute; /* Размещен относительно начального содержащего блока (body) */
+    top: 80px;
+    left: 230px;
+    z-index: 4; /*  Более низкий z-index означает, что он находится позади box-zindex-1  */
+}
+
+/* Fixed positioned boxes */
+.box-fixed-1 {
+    background-color: yellow;
+    position: fixed; /*  Позиционирует относительно области просмотра, остается на месте при прокрутке */
+    top: 20px;
+    right: 20px;
+}
+
+.box-fixed-2 {
+    background-color: darkorange; 
+    position: fixed; /* Позиционирует относительно области просмотра, остается на месте при прокрутке */
+    bottom: 20px;
+    left: 20px;
+}
+ </style>
+</head>
+<body>
+ <!-- Static positioned boxes -->
+ <div class="box-static">Static</div>
+ <div class="box-static">Static</div>
+ <!-- Relative positioned boxes -->
+ <div class="box-relative-1">Relative 1</div>
+ <div class="box-relative-2">Relative 2</div>
+ <!-- Container with absolute positioned boxes inside -->
+ <div class="container">
+ <div class="box-absolute-1">Absolute 1</div>
+ <div class="box-absolute-2">Absolute 2</div>
+ <div class="box-absolute-3">Absolute 3</div>
+ </div>
+ <!-- Overlapping boxes with z-index outside container -->
+ <div class="box-zindex-1">Z-Index 5</div>
+ <div class="box-zindex-2">Z-Index 4</div>
+ <!-- Fixed positioned boxes -->
+ <div class="box-fixed-1">Fixed Top-Right</div>
+ <div class="box-fixed-2">Fixed Bottom-Left</div>
+</body>
+</html>
